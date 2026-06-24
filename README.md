@@ -6,7 +6,7 @@ Prebuilt third-party binary artifacts used by Docker builds, including versioned
 ## Uploading new artifact
 ```
 REPO="Nucleai/third-party-builds"
-TAG="any_tag"  # for example: "gdal-arrow-stack-ubuntu24.04-x86_64-arrow24.0.0-gdal3.13.1"
+TAG="any_tag"  # for example: "gdal-arrow-stack"
 ARTIFACT="path/to/the/file"
 CHECKSUM="${ARTIFACT}.sha256"
 sha256sum "${ARTIFACT}" > "${CHECKSUM}"

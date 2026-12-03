@@ -8,17 +8,22 @@ Prebuilt third-party binary artifacts used by Docker builds, including versioned
 REPO="Nucleai/third-party-builds"
 TAG="any_tag"  # for example: "gdal-arrow-stack"
 ARTIFACT="path/to/the/file"
-# Optional - upload checksum
-CHECKSUM="${ARTIFACT}.sha256"
-sha256sum "${ARTIFACT}" > "${CHECKSUM}"
-sha256sum -c "${ARTIFACT}.sha256"  # verify locally 
+UPLOAD_CHECKSUM=true  # Set to false to skip checksum
+
+ASSETS=("$ARTIFACT")
+
+if [[ "$UPLOAD_CHECKSUM" == "true" ]]; then
+    CHECKSUM="${ARTIFACT}.sha256"
+    sha256sum "$ARTIFACT" > "$CHECKSUM"
+    sha256sum -c "$CHECKSUM" || exit 1
+    ASSETS+=("$CHECKSUM")
+fi
 
 gh release create "$TAG" \
-  "$ARTIFACT" \
-  "$CHECKSUM" \
-  --repo "$REPO" \
-  --title "$TAG" \
-  --notes "Any release notes"
+    "${ASSETS[@]}" \
+    --repo "$REPO" \
+    --title "$TAG" \
+    --notes "Any release notes"
 ```
 ## Downloading artifact
 ```
